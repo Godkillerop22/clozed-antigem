@@ -1,4 +1,3 @@
-import com.android.build.api.variant.ResValue
 
 // ---------------------------------------------------------------------------------------------------- version.json
 // version.json has the stable release at the top level and, for testers, a beta in "beta" (version_code, version_name
@@ -1172,7 +1171,9 @@ androidComponents {
         variant.applicationId.set(clozedAppId(buildType))
         val label = clozedAppName(buildType, isBetaBuild)
             .replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
-        variant.resValues.put(variant.makeResValueKey("string", "app_name"), ResValue(label, null))
+        // a manifest placeholder (not a resValue: generated resValues are not visible to the manifest's resource
+        // linking in this AGP) — the label lands on <application> and the two launcher aliases
+        variant.manifestPlaceholders["appLabel"] = label
 
         val amBuildType = if (variant.buildType == "release") "release" else "debug"
         val termuxAm = tasks.register<TermuxAmAssetTask>("termuxAm${variant.name.replaceFirstChar { it.uppercase() }}") {
