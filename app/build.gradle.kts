@@ -1173,7 +1173,7 @@ androidComponents {
             .replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
         // a manifest placeholder (not a resValue: generated resValues are not visible to the manifest's resource
         // linking in this AGP) — the label lands on <application> and the two launcher aliases
-        variant.manifestPlaceholders["appLabel"] = label
+        variant.manifestPlaceholders.put("appLabel", label)
 
         val amBuildType = if (variant.buildType == "release") "release" else "debug"
         val termuxAm = tasks.register<TermuxAmAssetTask>("termuxAm${variant.name.replaceFirstChar { it.uppercase() }}") {
