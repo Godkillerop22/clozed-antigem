@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "id": "craft-anything",
+  "name": "Craft Anything",
+  "version": "0.7.0",
+  "description": "Study how shipped websites, apps, APKs, native programs, Electron/JS bundles and firmware work with the Craft Anything CLI (installed in Clozed Code's Ubuntu environment), then rebuild and compare your own version.",
+  "icon": "icon.svg",
+  "skills": [
+    "skills/craft-anything.md"
+  ]
+}

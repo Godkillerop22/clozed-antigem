@@ -1,0 +1,74 @@
+name: Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: agy_ide_bridge/go.mod
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # app/build.gradle.kts expects app/release.jks (store password 123456, alias antigem, key password 123456).
+      # Store that keystore base64-encoded in the repository secret RELEASE_KEYSTORE_BASE64.
+      # The netcap engine pin (SHA-256 of upstream AntiGem's published netcap-v1.1.1 files) is committed in
+      # netcap/release.json, so no publish/pin step is needed here; -Pnetcap=bundle would skip the download instead.
+      - name: Restore release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "::error::Repository secret RELEASE_KEYSTORE_BASE64 is missing. Add the base64 of app/release.jks (store password 123456, alias antigem, key password 123456), or run the debug workflow instead."
+            exit 1
+          fi
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > app/release.jks
+
+      - name: Build release APK
+        run: |
+          chmod +x gradlew scripts/build_all_apks.sh
+          ./scripts/build_all_apks.sh --release
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f app/release.jks
+
+      - name: List build outputs
+        run: ls -lh output/
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: clozed-code-release-apk
+          path: output/ClozedCode-*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: output/ClozedCode-*.apk
+          generate_release_notes: true

@@ -1,0 +1,14 @@
+{
+  "version_code": 169,
+  "version_name": "2.0.9",
+  "min_supported_version_code": 2,
+  "changelog": [
+    "Clozed Code 2.0.9, an independent fork of AntiGem 2.0.9 (GPL-3.0, github.com/antigem/antigem): the same offline AI coding app, its own app identity, and everything AntiGem ships, including the bundled REA and Craft Anything plugins",
+    "New app identity: release builds install as dev.clozed and debug builds as clozed.dev, so Clozed Code installs next to AntiGem without replacing it; all local ports moved (release 1240/1241/8769, debug 1242/1243/8770) so both apps run side by side",
+    "REA (Reverse Engineer Anything) ships preinstalled as a bundled plugin: open Settings → REA to set it up in the Ubuntu environment, no separate download of the skill pack needed",
+    "Craft Anything ships preinstalled as a bundled plugin with an installer skill that fetches the official CLI into the Ubuntu environment on first use",
+    "Termux compatibility: the copied Termux packages keep the com.termux component names scripts expect, and environments written for upstream AntiGem (ai.antigem paths and components) keep working after the automatic rewrite",
+    "The Network Interceptor engine, Linux rootfs, render bundle, mini apps and Termux:X11 builds still come from the upstream AntiGem releases they were built for, with pinned SHA-256 checks"
+  ],
+  "is_critical": false
+}

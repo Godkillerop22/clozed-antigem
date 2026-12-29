@@ -1,0 +1,33 @@
+Clozed Code
+Copyright (C) 2026 Godkillerop22
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+Clozed Code is a fork of AntiGem 2.0.9:
+  AntiGem — Copyright (C) the AntiGem contributors — https://github.com/antigem/antigem
+  licensed under GPL-3.0. All credit for the original app belongs to its authors;
+  this repository only carries the modifications listed in MODIFICATIONS.md.
+
+Bundled or downloaded third-party components (each under its own license):
+
+  - termux-am and termux-terminal-emulator (git submodules, used unchanged)
+    BSD 3-Clause — https://github.com/termux
+  - netcap (the Network Interceptor engine, source in netcap/) — GPL-3.0 with the
+    same terms as this repository; release APKs download the binary built from
+    upstream AntiGem's pinned netcap-v1.1.1 release and verify its SHA-256
+  - REA · Reverse Engineering plugin (extensions/rea/) — skill pack and setup
+    scripts for REA, https://github.com/morluto/rea — follow REA's own license;
+    analyze only software you own or are permitted to inspect
+  - Craft Anything plugin (extensions/craft-anything/) — installer skill for the
+    Craft Anything CLI, https://github.com/storytold/craft-anything — the CLI
+    binary itself is downloaded at runtime from its official release and verified
+    by SHA-256
+  - The Linux rootfs image, render bundle, mini apps and the Termux:X11 build are
+    downloaded at runtime from upstream AntiGem's published, SHA-256-pinned
+    releases (https://github.com/antigem/antigem/releases)
+
+This fork does not bypass, patch or unlock any paid subscription, license check
+or premium gating of any product.

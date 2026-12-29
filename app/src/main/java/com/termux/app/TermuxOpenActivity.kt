@@ -1,0 +1,9 @@
+package com.termux.app
+
+import ai.antigem.data.receiver.TermuxOpenActivity as CoreOpenActivity
+
+/**
+ * Direct com.termux.app.TermuxOpenActivity and TermuxUrlOpenActivity implementations.
+ */
+class TermuxOpenActivity : CoreOpenActivity()
+class TermuxUrlOpenActivity : CoreOpenActivity()
